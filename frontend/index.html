@@ -1,0 +1,28 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Registro de vuelos</title><link rel="stylesheet" href="estilos.css"></head><body>
+<header><h1>Registro de vuelos</h1><button id="nuevo">Registrar vuelo</button></header>
+<main>
+<section id="stats" aria-label="Estadísticas"></section>
+<form id="filtros">
+<label>Origen<input name="origen" maxlength="3" placeholder="UIO"></label>
+<label>Destino<input name="destino" maxlength="3" placeholder="GYE"></label>
+<label>Estado<select name="estado"><option value="">Todos</option><option>programado</option><option>en_vuelo</option><option>aterrizado</option><option>cancelado</option></select></label>
+<label>Desde<input type="date" name="desde"></label><label>Hasta<input type="date" name="hasta"></label>
+<button>Buscar</button><button type="reset" class="sec">Limpiar</button></form>
+<p id="aviso" role="status"></p><div id="carga" hidden></div>
+<div class="tabla"><table><thead><tr><th>Vuelo<th>Ruta<th>Salida<th>Llegada<th>Estado<th>Capacidad<th>Precio<th>Acciones</thead><tbody id="filas"></tbody></table></div>
+<nav><button id="ant" class="sec">Anterior</button><span id="pag"></span><button id="sig" class="sec">Siguiente</button></nav>
+</main>
+<dialog id="dlg"><form id="form" novalidate><h2 id="titulo"></h2>
+<label>Número de vuelo<input name="numero_vuelo" maxlength="6" placeholder="LA1234" required pattern="[A-Za-z]{2}[0-9]{4}"></label>
+<label>Aerolínea<input name="aerolinea" maxlength="60" required></label>
+<label>Origen (IATA)<input name="origen" maxlength="3" required pattern="[A-Za-z]{3}"></label>
+<label>Destino (IATA)<input name="destino" maxlength="3" required pattern="[A-Za-z]{3}"></label>
+<label>Salida<input type="datetime-local" name="fecha_salida" required></label>
+<label>Llegada<input type="datetime-local" name="fecha_llegada" required></label>
+<label>Estado<select name="estado"><option>programado</option><option>en_vuelo</option><option>aterrizado</option><option>cancelado</option></select></label>
+<label>Capacidad<input type="number" name="capacidad" min="1" step="1" required></label>
+<label>Precio base (USD)<input type="number" name="precio_base" min="0" max="99999999.99" step="0.01" required></label>
+<p id="error" role="alert"></p>
+<div><button>Guardar vuelo</button><button type="button" class="sec" id="cerrar">Cancelar</button></div></form></dialog>
+<script src="app.js"></script></body></html>

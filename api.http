@@ -1,0 +1,19 @@
+@url = http://localhost:3000/api
+### Listar con filtros y paginación
+GET {{url}}/vuelos?origen=UIO&destino=GYE&estado=aterrizado&desde=2026-12-01&hasta=2026-12-31&page=1&limit=10
+### Obtener uno
+GET {{url}}/vuelos/1
+### Crear (201; repetir da 409)
+POST {{url}}/vuelos
+Content-Type: application/json
+
+{"numero_vuelo":"LA9999","aerolinea":"LATAM","origen":"UIO","destino":"GYE","fecha_salida":"2027-01-10T08:00","fecha_llegada":"2027-01-10T08:55","estado":"programado","capacidad":174,"precio_base":70}
+### Actualizar (todos los campos)
+PUT {{url}}/vuelos/1
+Content-Type: application/json
+
+{"numero_vuelo":"LA1401","aerolinea":"LATAM","origen":"UIO","destino":"GYE","fecha_salida":"2026-12-20T07:00","fecha_llegada":"2026-12-20T07:55","estado":"aterrizado","capacidad":180,"precio_base":75}
+### Eliminar (204)
+DELETE {{url}}/vuelos/2
+### Estadísticas
+GET {{url}}/estadisticas
